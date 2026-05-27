@@ -1,0 +1,3 @@
+merge.txt
+Hello world
+HalloITSM

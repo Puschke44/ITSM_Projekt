@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: itsmbeleg
+  name: itsmdeploy
+  labels:
+    app: itsm
+spec: 
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: itsm
+    spec:
+      containers:
+        - image: registry.gitlab.com/itsmsose2024/gruppe4/itsm-beleg:latest
+          name: itsm
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+          env:
+            - name: API_User_ITSM
+              value: ${API_User_ITSM}
+            - name: PASSWORD
+              value: ${PASSWORD}
+            - name: url
+              value: ${url}
+      imagePullSecrets:
+        - name: regcred
+  selector:
+    matchLabels:
+      app: itsm

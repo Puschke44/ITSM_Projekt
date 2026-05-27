@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alle Incidents</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+        
+        td a {
+            color: #007BFF;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        td a:hover {
+            color: #0056b3;
+        }
+        
+    </style>
+</head>
+<body> 
+    {% include 'navbar.html' %}
+    <table>
+        <tr>
+            <th>Incident Nummer</th>
+            <th>Erstellt am</th>
+            <th>Beschreibung</th>
+            <th>Kurzbeschreibung</th>
+            <th>Status</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            {% for data in record %}
+            <td>
+            {% if data == record[0] %}
+                <a href="/displayEditIncidentForm?number={{ record[0] }}&description={{ record[2] }}&short_description={{ record[3] }}">{{ data }}</a>
+            {% else %}
+                {{ data }}
+            {% endif %}
+            </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

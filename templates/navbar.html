@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+    <style>
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .navbar a {
+            font-family: Arial, sans-serif;
+            text-decoration: none;
+            color: white;
+            background-color: #007BFF;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #0056b3;
+        }
+
+        .navbar a:active {
+            background-color: #004080;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/getAllIncidents">Alle Incidents Anzeigen</a>
+        <a href="/displayCreateIncidentForm">Incident erstellen</a>
+        <a href="/displayEditIncidentForm">Incident bearbeiten</a>
+        <a href="/displayDeleteIncidentForm">Incident löschen</a>
+        <a href="/displayGetIncidentsByDateForm">Incidents nach Datum sortieren</a>
+        <a href="/displayGetIncidentsByStateForm">Incidents nach State sortieren</a>
+        <a href="/displayGetIncidentByNumberForm">Incident nach Nummer finden</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata: 
+  namespace: itsmbeleg
+  name: itsmapp
+  labels:
+    app: itsm
+spec:
+  selector:
+    app: itsm
+  ports:
+    - name: https
+      targetPort: 5000
+      port: 80
+      protocol: TCP
+  type: LoadBalancer
